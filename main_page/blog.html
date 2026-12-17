@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Core Media Works - Digital Marketing Agency in Haldwani</title>
+  <meta name="description" content="Digital marketing tips from Core Media Works, Haldwani: SEO, Google Business Profile, websites, social media and ads for local businesses." />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Segoe UI', sans-serif; background: linear-gradient(to right, #4b0082, #1e90ff); color: #fff; min-height: 100vh; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; flex-wrap: wrap; gap: 10px; }
+    header .logo { font-size: 1.4rem; font-weight: 700; }
+    header a { color: #fff; text-decoration: none; margin-left: 16px; font-size: 0.95rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 10px 20px 50px; }
+    h1 { text-align: center; margin: 10px 0 6px; font-size: 2rem; }
+    .sub { text-align: center; opacity: .9; margin-bottom: 30px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .card { background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; transition: transform .2s, background .2s; }
+    .card:hover { transform: translateY(-4px); background: rgba(255,255,255,.18); }
+    .card .date { font-size: .8rem; opacity: .8; margin-bottom: 8px; }
+    .card h2 { font-size: 1.1rem; margin: 0 0 10px; line-height: 1.35; }
+    .card p { font-size: .92rem; opacity: .92; line-height: 1.5; flex: 1; margin: 0 0 14px; }
+    .tags span { display: inline-block; font-size: .72rem; background: rgba(255,255,255,.18); border-radius: 20px; padding: 3px 9px; margin: 0 5px 5px 0; }
+    .card a.read { color: #fff; background: #ff4d5a; text-align: center; padding: 9px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 8px; }
+    .status { text-align: center; padding: 40px; opacity: .9; }
+    .cta { margin-top: 40px; text-align: center; background: rgba(0,0,0,.18); border-radius: 14px; padding: 24px; }
+    .cta a { color: #fff; }
+    .wa { display: inline-block; background: #25D366; color: #fff !important; padding: 8px 16px; border-radius: 999px; text-decoration: none; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Core Media Works</div>
+    <nav>
+      <a href="/main_page/home.html"><i class="fas fa-home"></i> Home</a>
+      <a href="/main_page/services/services.html"><i class="fas fa-cogs"></i> Services</a>
+      <a href="/main_page/contact/contact.html"><i class="fas fa-envelope"></i> Contact</a>
+    </nav>
+  </header>
+
+  <div class="wrap">
+    <h1>Our Blog</h1>
+    <p class="sub">Practical digital marketing tips for local businesses: SEO, Google Business Profile, websites, social media and ads.</p>
+    <div id="posts" class="grid"><div class="status">Loading posts...</div></div>
+
+    <div class="cta">
+      <h3>Want more customers from Google and social media?</h3>
+      <p>Talk to Core Media Works, Haldwani.</p>
+      <p><i class="fas fa-phone-alt"></i> +91 73022 66554 &nbsp;|&nbsp; <i class="fas fa-envelope"></i> coremediaworks21@gmail.com</p>
+      <a class="wa" href="https://wa.me/917302266554" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    function showPosts(data) {
+      var box = document.getElementById('posts');
+      var entries = (data.feed && data.feed.entry) || [];
+      if (!entries.length) { box.innerHTML = '<div class="status">New posts are coming soon. Stay tuned!</div>'; return; }
+      box.innerHTML = entries.map(function (e) {
+        var link = (e.link || []).filter(function (l) { return l.rel === 'alternate'; })[0];
+        var url = link ? link.href : '#';
+        var title = e.title.$t;
+        var tmp = document.createElement('div');
+        tmp.innerHTML = (e.content || e.summary || { $t: '' }).$t;
+        var text = (tmp.textContent || '').replace(/\s+/g, ' ').trim();
+        var excerpt = text.length > 170 ? text.slice(0, 170) + '...' : text;
+        var d = new Date(e.published.$t).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        var tags = (e.category || []).slice(0, 3).map(function (c) { return '<span>' + c.term + '</span>'; }).join('');
+        var safe = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        return '<div class="card"><div class="date"><i class="far fa-calendar"></i> ' + d + '</div>' +
+          '<h2>' + safe(title) + '</h2><p>' + safe(excerpt) + '</p><div class="tags">' + tags + '</div>' +
+          '<a class="read" href="' + url + '" target="_blank" rel="noopener">Read More</a></div>';
+      }).join('');
+    }
+  </script>
+  <script src="https://www.blogger.com/feeds/7144624310058798764/posts/default?alt=json-in-script&amp;max-results=50&amp;callback=showPosts"></script>
+</body>
+</html>
