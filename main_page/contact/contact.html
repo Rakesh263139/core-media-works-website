@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script>
+  // Replace this with your actual Firebase config
+  const firebaseConfig = {
+    apiKey: "AIzaSyDkTsA0OQ-WGK3k35qFSd_e2wiITNeTfe8",
+    authDomain: "devnexo-72374.firebaseapp.com",
+    projectId: "devnexo-72374",
+    storageBucket: "devnexo-72374.appspot.com",
+    messagingSenderId: "326094710522",
+    appId: "1:326094710522:web:9917600c34bace12a94b43"
+  };
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #4b0082, #1e90ff);
+      color: #fff;
+      padding: 40px 20px;
+      margin: 0;
+    }
+
+    .contact-container {
+      max-width: 700px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    label {
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input, textarea, select {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      width: 100%;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      padding: 12px;
+      background: #ffffff;
+      color: #4b0082;
+      font-weight: bold;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #e0e0ff;
+    }
+  </style>
+
+
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+</head>
+<body>
+
+  <div class="contact-container">
+    <h2><i class="fas fa-envelope"></i> Contact Us</h2>
+
+    <form action="https://formsubmit.co/rakeshupreti263139@gmail.com" method="POST">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_subject" value="New Contact Request">
+
+      <label for="name">Full Name</label>
+      <input type="text" name="Name" id="name" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" name="Phone" id="phone" required />
+
+      <label for="email">Email Address</label>
+      <input type="email" name="Email" id="email" required />
+
+      <label for="state">State</label>
+      <select id="state" name="State" required onchange="loadCities(this.value)">
+        <option value="">-- Select State --</option>
+        <option value="Uttarakhand">Uttarakhand</option>
+        <option value="Uttar Pradesh">Uttar Pradesh</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Rajasthan">Rajasthan</option>
+        <option value="Bihar">Bihar</option>
+        <option value="Gujarat">Gujarat</option>
+      </select>
+
+      <label for="city">City</label>
+      <select id="city" name="City" required>
+        <option value="">-- Select City --</option>
+      </select>
+
+      <label for="country">Country</label>
+      <input type="text" name="Country" id="country" value="India" required />
+
+      <label for="address">Address</label>
+      <textarea name="Address" id="address" required></textarea>
+
+      <label for="message">Your Message</label>
+      <textarea name="Message" id="message" placeholder="Write your message..." required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <script>
+  // 👇 Cities load karne wala logic
+  const cityData = {
+    "Uttarakhand": ["Dehradun", "Haldwani", "Rishikesh", "Nainital"],
+    "Uttar Pradesh": ["Lucknow", "Kanpur", "Noida", "Varanasi"],
+    "Delhi": ["New Delhi", "Dwarka", "Rohini", "Saket"],
+    "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Nashik"],
+    "Rajasthan": ["Jaipur", "Udaipur", "Jodhpur", "Kota"],
+    "Bihar": ["Patna", "Gaya", "Muzaffarpur", "Bhagalpur"],
+    "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot"]
+  };
+
+  function loadCities(state) {
+    const cityDropdown = document.getElementById("city");
+    cityDropdown.innerHTML = `<option value="">-- Select City --</option>`;
+    if (cityData[state]) {
+      cityData[state].forEach(city => {
+        const opt = document.createElement("option");
+        opt.value = city;
+        opt.textContent = city;
+        cityDropdown.appendChild(opt);
+      });
+    }
+  }
+</script>
+
+<!-- 👇 Firebase Auth Check - Protect Page -->
+<script>
+  firebase.auth().onAuthStateChanged(function(user) {
+    if (!user) {
+      window.location.href = "/main_page/signup_login/login.html";
+    }
+  });
+</script>
+
+
+</body>
+</html>
