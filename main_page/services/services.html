@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Service Request</title>
+  
+  <!-- ✅ CSS -->
+  <link rel="stylesheet" href="/main_page/services/services.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+</head>
+
+<body>
+
+  <h1>Our Web Services</h1>
+
+
+
+<div class="service-controls">
+  <input type="text" id="searchInput" placeholder="Search services..." />
+
+ 
+</div>
+
+  <div class="services-grid">
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-code"></i></div>
+    <h3>Web Development</h3>
+    <p class="description">Build high-quality, responsive websites for businesses, portfolios, coaching, or schools.</p>
+    <ul class="features">
+      <li>✅ HTML, CSS, JavaScript or WordPress</li>
+      <li>✅ Mobile & SEO Optimized</li>
+      <li>✅ Clean UI/UX Design</li>
+      <li>✅ Delivery in 5–10 Days</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹10,000</span>
+      <button onclick="addToCart('web-dev', 'Web Development', 10000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-store"></i></div>
+    <h3>E-commerce Website</h3>
+    <p class="description">Launch your online store with secure cart, payment gateway, and order management.</p>
+    <ul class="features">
+      <li>✅ Product Pages & Filters</li>
+      <li>✅ Cart, Checkout & Payment</li>
+      <li>✅ Admin Panel & Reports</li>
+      <li>✅ Delivery in 7–15 Days</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹18,000</span>
+      <button onclick="addToCart('ecommerce', 'E-commerce Website', 18000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+    <h3>Educational Website</h3>
+    <p class="description">Professional websites for schools or coaching with student data, gallery, results, and forms.</p>
+    <ul class="features">
+      <li>✅ Admission & Enquiry Forms</li>
+      <li>✅ Notices & Results Upload</li>
+      <li>✅ Photo/Video Gallery</li>
+      <li>✅ Classwise Course Pages</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹12,000</span>
+      <button onclick="addToCart('edu', 'Educational Website', 12000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-briefcase"></i></div>
+    <h3>Portfolio Website</h3>
+    <p class="description">Showcase your skills, projects, testimonials and resume with a personal online presence.</p>
+    <ul class="features">
+      <li>✅ Project Gallery & About Me</li>
+      <li>✅ Testimonials & Skills</li>
+      <li>✅ Resume Download Option</li>
+      <li>✅ Contact & Social Links</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹5,000</span>
+      <button onclick="addToCart('portfolio', 'Portfolio Website', 5000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-cogs"></i></div>
+    <h3>Custom Web App</h3>
+    <p class="description">We develop custom web-based applications tailored to your business processes or client needs.</p>
+    <ul class="features">
+      <li>✅ CRM / Attendance / Booking Tools</li>
+      <li>✅ Admin & User Dashboards</li>
+      <li>✅ Live Data Management</li>
+      <li>✅ Login / Auth System</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹15,000+</span>
+      <button onclick="addToCart('custom-webapp', 'Custom Web App', 15000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-tools"></i></div>
+    <h3>Admin Panel</h3>
+    <p class="description">Get a secure backend to manage products, clients, sales, users or any content.</p>
+    <ul class="features">
+      <li>✅ Secure Login System</li>
+      <li>✅ Add/Edit/Delete Features</li>
+      <li>✅ Reports & Filters</li>
+      <li>✅ Connected with frontend/app</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹9,000</span>
+      <button onclick="addToCart('admin-panel', 'Admin Panel', 9000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-bullseye"></i></div>
+    <h3>Landing Page Design</h3>
+    <p class="description">Eye-catching single-page design to promote your service, product, or campaign.</p>
+    <ul class="features">
+      <li>✅ Fast & Scroll Based Layout</li>
+      <li>✅ CTA + Lead Form</li>
+      <li>✅ Mobile Optimized</li>
+      <li>✅ Delivered in 3–5 Days</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹3,500</span>
+      <button onclick="addToCart('landing', 'Landing Page Design', 3500)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-blog"></i></div>
+    <h3>Blog Website</h3>
+    <p class="description">A modern blog site with categories, tags, comment system, and easy posting tools.</p>
+    <ul class="features">
+      <li>✅ Post Editor + Admin Panel</li>
+      <li>✅ Tags, Categories, Search</li>
+      <li>✅ Comment/Feedback Section</li>
+      <li>✅ Mobile Friendly</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹8,000</span>
+      <button onclick="addToCart('blog', 'Blog Website', 8000)">Select</button>
+    </div>
+  </div>
+
+
+
+    <div class="service-card">
+  <div class="icon"><i class="fas fa-user-shield"></i></div>
+  <h3>Login & Authentication System</h3>
+  <p class="description">Secure login/signup with OTP, password reset, and admin control panel.</p>
+  <ul class="features">
+    <li>✅ Email/Phone Login</li>
+    <li>✅ Forgot Password</li>
+    <li>✅ Admin/User Roles</li>
+    <li>✅ Encrypted Data</li>
+  </ul
+  <div class="bottom">
+    <span class="price">₹7,000</span>
+    <button onclick="addToCart('login-system', 'Login System', 7000)">Select</button>
+  </div>
+
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-calendar-alt"></i></div>
+  <h3>Online Booking System</h3>
+  <p class="description">Let users book appointments, slots, or services directly from your website.</p>
+  <ul class="features">
+    <li>✅ Calendar-based Booking</li>
+    <li>✅ Confirmation Alerts</li>
+    <li>✅ Admin Controls</li>
+    <li>✅ Payment Option (optional)</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹9,000</span>
+    <button onclick="addToCart('booking-system', 'Booking System', 9000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-user-friends"></i></div>
+  <h3>Multi-User Website</h3>
+  <p class="description">Websites with separate login & dashboards for customers, sellers, or employees.</p>
+  <ul class="features">
+    <li>✅ Role-based Access</li>
+    <li>✅ Independent Dashboards</li>
+    <li>✅ Notifications + Messaging</li>
+    <li>✅ User Profile Settings</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹14,000</span>
+    <button onclick="addToCart('multi-user', 'Multi-User Website', 14000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-users-cog"></i></div>
+  <h3>Employee Management System</h3>
+  <p class="description">Track attendance, salaries, roles, leaves and performance in one place.</p>
+  <ul class="features">
+    <li>✅ Attendance + Leave Track</li>
+    <li>✅ Role & Department Assign</li>
+    <li>✅ Monthly Report View</li>
+    <li>✅ Export to Excel</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹12,500</span>
+    <button onclick="addToCart('ems', 'Employee Management System', 12500)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-file-invoice"></i></div>
+  <h3>Billing & Invoice Generator</h3>
+  <p class="description">Create downloadable bills and auto-calculate tax & totals for clients.</p>
+  <ul class="features">
+    <li>✅ PDF Invoice Generator</li>
+    <li>✅ Custom Logo + Format</li>
+    <li>✅ Email/SMS Send Option</li>
+    <li>✅ GST/Tax Calculations</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹7,500</span>
+    <button onclick="addToCart('billing', 'Invoice Generator', 7500)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-tasks"></i></div>
+  <h3>Project Management Tool</h3>
+  <p class="description">Manage tasks, teams, deadlines, progress & feedback from one dashboard.</p>
+  <ul class="features">
+    <li>✅ Add Tasks + Assign Users</li>
+    <li>✅ Progress Tracking</li>
+    <li>✅ Comments + Docs Upload</li>
+    <li>✅ Team Notification Alerts</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹15,000</span>
+    <button onclick="addToCart('pm-tool', 'Project Management Tool', 15000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-id-badge"></i></div>
+  <h3>ID Card Generator</h3>
+  <p class="description">Create, edit, and download professional student or employee ID cards.</p>
+  <ul class="features">
+    <li>✅ Dynamic ID Preview</li>
+    <li>✅ CSV Upload + Export</li>
+    <li>✅ Logo + Barcode Support</li>
+    <li>✅ Print Ready Layout</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹4,000</span>
+    <button onclick="addToCart('id-card', 'ID Card Generator', 4000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-cloud-upload-alt"></i></div>
+  <h3>Document Upload System</h3>
+  <p class="description">Upload and manage files with download, preview & storage limit options.</p>
+  <ul class="features">
+    <li>✅ User-wise File Upload</li>
+    <li>✅ PDF/Image/Doc Support</li>
+    <li>✅ Admin Access & Download</li>
+    <li>✅ Expiry & Limit Control</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹6,000</span>
+    <button onclick="addToCart('docs', 'Document Upload System', 6000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-poll"></i></div>
+  <h3>Online Feedback System</h3>
+  <p class="description">Take feedback from students, clients or employees using smart forms & analytics.</p>
+  <ul class="features">
+    <li>✅ Star Rating + Text Input</li>
+    <li>✅ Feedback Reports</li>
+    <li>✅ Anonymous Mode</li>
+    <li>✅ Auto Charts</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹4,500</span>
+    <button onclick="addToCart('feedback', 'Feedback System', 4500)">Select</button>
+  </div>
+</div>
+
+
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-building"></i></div>
+    <h3>Business Website</h3>
+    <p class="description">A complete corporate or business site with service pages, about, contact and forms.</p>
+    <ul class="features">
+      <li>✅ Home, About, Services, Contact</li>
+      <li>✅ Dynamic Forms & Maps</li>
+      <li>✅ Email & WhatsApp Buttons</li>
+      <li>✅ Mobile & SEO Friendly</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹11,000</span>
+      <button onclick="addToCart('business-site', 'Business Website', 11000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-sync-alt"></i></div>
+    <h3>Website Redesign</h3>
+    <p class="description">Upgrade your old site with a new design, animations, responsive layout, and better structure.</p>
+    <ul class="features">
+      <li>✅ UI/UX Improvement</li>
+      <li>✅ Animations + Transitions</li>
+      <li>✅ Speed Optimized</li>
+      <li>✅ Upgraded Code & Mobile View</li>
+    </ul>
+    <div class="bottom">
+      <span class="price">₹6,500</span>
+      <button onclick="addToCart('redesign', 'Website Redesign', 6500)">Select</button>
+    </div>
+  </div>
+
+
+
+  <div class="service-card">
+  <div class="icon"><i class="fas fa-bell"></i></div>
+  <h3>Notification Panel</h3>
+  <p class="description">Show popups, site-wide announcements, or admin-pushed alerts to users.</p>
+  <ul class="features">
+    <li>✅ Push from Admin</li>
+    <li>✅ Page-wide Visibility</li>
+    <li>✅ Hide/Mark as Read</li>
+    <li>✅ Auto-expire Option</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹3,500</span>
+    <button onclick="addToCart('notification', 'Notification Panel', 3500)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-newspaper"></i></div>
+  <h3>News/Events Portal</h3>
+  <p class="description">Dynamic news and events posting system for schools, colleges, or media sites.</p>
+  <ul class="features">
+    <li>✅ Category Wise Posts</li>
+    <li>✅ Archive & Filter</li>
+    <li>✅ Admin Control Panel</li>
+    <li>✅ Comments/Views Counter</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹8,000</span>
+    <button onclick="addToCart('newsportal', 'News Portal', 8000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-chalkboard-teacher"></i></div>
+  <h3>Online Course System</h3>
+  <p class="description">Sell your digital courses with videos, chapters, PDFs and quiz tests.</p>
+  <ul class="features">
+    <li>✅ Video + File Uploads</li>
+    <li>✅ Buy/Unlock System</li>
+    <li>✅ Progress Tracking</li>
+    <li>✅ Student Dashboard</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹15,000</span>
+    <button onclick="addToCart('course-system', 'Online Course System', 15000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-envelope"></i></div>
+  <h3>Contact Form with Auto Mail</h3>
+  <p class="description">Let clients contact you & get an auto response email back after submit.</p>
+  <ul class="features">
+    <li>✅ Name, Email, Message</li>
+    <li>✅ Email Notification to You</li>
+    <li>✅ Thank You Email to Client</li>
+    <li>✅ Optional File Upload</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹2,500</span>
+    <button onclick="addToCart('contact-form', 'Contact Form', 2500)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-keyboard"></i></div>
+  <h3>Online Test System</h3>
+  <p class="description">Conduct MCQ-based tests with timer, auto results, and question banks.</p>
+  <ul class="features">
+    <li>✅ Admin Panel for Questions</li>
+    <li>✅ Randomized Quiz System</li>
+    <li>✅ Auto Submit & Result</li>
+    <li>✅ Timer + Attempts Limit</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹9,000</span>
+    <button onclick="addToCart('test-system', 'Online Test System', 9000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-clipboard-check"></i></div>
+  <h3>Attendance System</h3>
+  <p class="description">Mark daily attendance of students or staff with reporting & summaries.</p>
+  <ul class="features">
+    <li>✅ Class-wise Filters</li>
+    <li>✅ Absent/Present Marking</li>
+    <li>✅ Export to Excel</li>
+    <li>✅ Mobile Friendly</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹6,500</span>
+    <button onclick="addToCart('attendance', 'Attendance System', 6500)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-phone-volume"></i></div>
+  <h3>WhatsApp Chat Widget</h3>
+  <p class="description">Enable users to start a WhatsApp chat directly from your website.</p>
+  <ul class="features">
+    <li>✅ Floating Chat Button</li>
+    <li>✅ Predefined Message</li>
+    <li>✅ Multi-agent Setup</li>
+    <li>✅ Works on Mobile/Desktop</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹1,200</span>
+    <button onclick="addToCart('whatsapp', 'WhatsApp Chat Widget', 1200)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-barcode"></i></div>
+  <h3>QR Code Generator</h3>
+  <p class="description">Create custom QR codes for links, IDs, payments, forms or vCards.</p>
+  <ul class="features">
+    <li>✅ Text, URL, Email QR</li>
+    <li>✅ Logo Inside QR</li>
+    <li>✅ Download as PNG/PDF</li>
+    <li>✅ Works Offline</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹2,000</span>
+    <button onclick="addToCart('qr', 'QR Code Generator', 2000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-certificate"></i></div>
+  <h3>Certificate Generator</h3>
+  <p class="description">Auto-generate student or employee certificates with PDF download.</p>
+  <ul class="features">
+    <li>✅ CSV Upload for Bulk</li>
+    <li>✅ Name + Course + Date Fields</li>
+    <li>✅ PDF with Logo + Signature</li>
+    <li>✅ Instant Preview + Print</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹5,000</span>
+    <button onclick="addToCart('cert-gen', 'Certificate Generator', 5000)">Select</button>
+  </div>
+</div>
+
+<div class="service-card">
+  <div class="icon"><i class="fas fa-bug"></i></div>
+  <h3>Bug Reporting Panel</h3>
+  <p class="description">Let users report issues on your website or app for fast debugging.</p>
+  <ul class="features">
+    <li>✅ Ticket ID & Status</li>
+    <li>✅ Screenshot Upload</li>
+    <li>✅ Email Alert</li>
+    <li>✅ Admin Panel to Track</li>
+  </ul>
+  <div class="bottom">
+    <span class="price">₹3,000</span>
+    <button onclick="addToCart('bug-report', 'Bug Report Panel', 3000)">Select</button>
+  </div>
+</div>
+
+</div>
+
+</div>
+
+  <div class="cart-section">
+    <h2>Your Selected Services</h2>
+    <ul id="cartList"></ul>
+    <p id="totalPrice">Total: ₹0</p>
+
+    <!-- Email Form (using FormSubmit) -->
+    <form action="https://formsubmit.co/rakeshupreti263139@gmail.com" method="POST" onsubmit="prepareFormData()" target="_blank">
+      <input type="hidden" name="services" id="serviceInput">
+      <input type="hidden" name="_subject" value="New Service Request">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="box">
+      <button type="submit" id="sendBtn">Send Service Request</button>
+    </form>
+
+    <p id="confirmation">Thank you! Our team will contact you within 24 hours.</p>
+  </div>
+
+
+  <!-- ✅ Firebase Initialization -->
+
+
+<script src="/main_page/services/services.js"></script>
+
+
+</body>
+</html>
