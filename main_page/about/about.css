@@ -1,0 +1,138 @@
+/* Reset default margin/padding */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f8ff;
+  color: #2c003e;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background-color: #6a0dad;
+  color: white;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+}
+
+/* Mission Section */
+section {
+  padding: 40px 20px;
+}
+
+section h2 {
+  text-align: center;
+  color: #6a0dad;
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+section p {
+  font-size: 1.1rem;
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+}
+
+.flex-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-section > div {
+  flex: 1;
+  min-width: 300px;
+  padding: 20px;
+}
+
+/* Image Styling */
+img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* Team Section */
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.team-member {
+  margin: 20px;
+  text-align: center;
+}
+
+.team-member img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.team-member img:hover {
+  transform: scale(1.05);
+}
+
+.team-member h3 {
+  color: #6a0dad;
+  margin-top: 10px;
+}
+
+/* Unique Points */
+ul {
+  list-style: none;
+  padding-left: 0;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+ul li {
+  background-color: #fff;
+  border-left: 5px solid #6a0dad;
+  margin: 10px 0;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-size: 1.05rem;
+}
+
+/* Footer */
+footer {
+  background-color: #6a0dad;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2.2rem;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
+
+  .team-member img {
+    width: 120px;
+    height: 120px;
+  }
+}
