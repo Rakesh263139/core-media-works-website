@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORE MEDIA WORKS</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+
+  <!-- Typed.js for typing animation -->
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+  
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+</head>
+<body>
+
+  <!-- Particles Background -->
+  <div id="particles-js"></div>
+
+  <!-- Background Image Layer -->
+  <div class="background-animation"></div>
+
+  <!-- Transparent Glass Navbar -->
+  <nav class="navbar glass">
+    <div class="logo">CORE MEDIA WORKS</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="/main_page/services/services.html">Services</a></li>
+      <li><a href="#">Contact</a></li>
+      
+    </ul>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="main-heading glow-text gradient-text" id="mainHeading">CORE MEDIA WORKS</h1>
+
+    <!-- Typing Animation Line -->
+    <p class="typed-line">
+      <span id="typed-text"></span>
+    </p>
+
+    <!-- Changing Sub-Heading + Explanation -->
+    <p class="sub-heading" id="subHeading">
+      Changing sub-heading content will appear here.
+    </p>
+    <p class="sub-description" id="subDescription">
+      Explanation of the current sub-heading will be shown here just below it — adding more detail about the feature or slide.
+    </p>
+
+    <!-- Animated Button -->
+    <a href="/main_page/home.html" class="btn pulse" onclick="openModal()">Know More</a>
+
+    <!-- Scroll Down Icon -->
+    <div class="scroll-down">↓</div>
+  </section>
+
+  <!-- Modal Popup -->
+  <div class="modal" id="infoModal">
+    <div class="modal-content glass">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2>More About CORE MEDIA WORKS</h2>
+      <p>This platform brings futuristic innovation to life by connecting users, businesses, and technology through intelligent, scalable solutions.</p>
+    </div>
+  </div>
+
+  <!-- External Scripts -->
+  <script src="script.js"></script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>
