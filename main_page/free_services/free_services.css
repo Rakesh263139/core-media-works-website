@@ -1,0 +1,206 @@
+/* ---------------------------
+   Core Media Works — Refreshed Dark Theme
+   Palette: Navy background | Red-Blue accent | White text
+   --------------------------- */
+
+body {
+  font-family: "Segoe UI", Roboto, system-ui, sans-serif;
+  background: linear-gradient(135deg, #071029, #0b1f3a);
+  color: #f7fbff;
+  padding: 40px 20px;
+  margin: 0;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 36px;
+  font-size: 34px;
+  color: #ffffff;
+}
+
+/* Controls */
+.service-controls {
+  max-width: 900px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+#searchInput {
+  padding: 12px 14px;
+  width: 60%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+}
+
+.filters button {
+  padding: 9px 14px;
+  margin: 5px;
+  border: none;
+  background: linear-gradient(90deg, #2b7be4, #ff3b6b);
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.filters button:hover {
+  opacity: 0.9;
+}
+
+/* Services grid */
+.services-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  justify-content: center;
+}
+
+/* Service card */
+.service-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 22px;
+  width: 320px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+
+.service-card .icon {
+  font-size: 38px;
+  margin-bottom: 14px;
+  color: #2b7be4;
+}
+
+.service-card h3 {
+  font-size: 20px;
+  margin: 8px 0;
+  color: #ffffff;
+}
+
+.service-card .description {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  color: #d0d8f0;
+}
+
+.service-card .features {
+  padding-left: 18px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: #b0c4ff;
+}
+
+.service-card .bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.service-card .price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #ff3b6b;
+}
+
+.service-card button {
+  padding: 10px 14px;
+  border: none;
+  background: linear-gradient(90deg, #2b7be4, #ff3b6b);
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.service-card button:hover {
+  opacity: 0.85;
+}
+
+/* Cart section */
+.cart-section {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 28px;
+  border-radius: 14px;
+  max-width: 650px;
+  margin: 40px auto 0;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.cart-section h2 {
+  margin-bottom: 18px;
+  color: #2b7be4;
+}
+
+#cartList {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 12px;
+}
+
+#cartList li {
+  margin-bottom: 10px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+
+#cartList button.remove-btn {
+  background: #ff4d4d;
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#cartList button.remove-btn:hover {
+  background: #d32f2f;
+}
+
+#totalPrice {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 8px;
+  color: #00ffcc;
+}
+
+#sendBtn {
+  margin-top: 18px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  background: #00ffcc;
+  color: #000;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#sendBtn:hover {
+  background: #00ddaa;
+}
+
+#confirmation {
+  display: none;
+  margin-top: 14px;
+  font-weight: bold;
+  color: #39d98a;
+}

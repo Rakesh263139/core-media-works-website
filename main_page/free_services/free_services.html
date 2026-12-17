@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Service Request</title>
+  
+  <!-- ✅ CSS -->
+  <link rel="stylesheet" href="/main_page/free_services/free_services.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+</head>
+
+<body>
+
+  <h1>Free Services</h1>
+
+
+
+<div class="service-controls">
+  <input type="text" id="searchInput" placeholder="Search services..." />
+
+ 
+</div>
+
+  <div class="services-grid">
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-code"></i></div>
+    <h3>Calculator</h3>
+    <p class="description">Build high-quality, responsive websites for businesses, portfolios, coaching, or schools.</p>
+    <ul class="features">
+      <li>✅ HTML, CSS, JavaScript or WordPress</li>
+      <li>✅ Mobile & SEO Optimized</li>
+      <li>✅ Clean UI/UX Design</li>
+      <li>✅ Delivery in 5–10 Days</li>
+    </ul>
+    <div class="bottom">
+      <span class="price"><strike>₹10,000</strike> ₹0</span>
+      <button onclick="addToCart('web-dev', 'Web Development', 10000)">Select</button>
+    </div>
+  </div>
+
+  <div class="service-card">
+    <div class="icon"><i class="fas fa-store"></i></div>
+    <h3>E-commerce Website</h3>
+    <p class="description">Launch your online store with secure cart, payment gateway, and order management.</p>
+    <ul class="features">
+      <li>✅ Product Pages & Filters</li>
+      <li>✅ Cart, Checkout & Payment</li>
+      <li>✅ Admin Panel & Reports</li>
+      <li>✅ Delivery in 7–15 Days</li>
+    </ul>
+    <div class="bottom">
+      <span class="price"><strike>₹6000</strike>₹0</span>
+      <button onclick="addToCart('ecommerce', 'E-commerce Website', 18000)">Select</button>
+    </div>
+  </div>
+
+
+</div>
+
+</div>
+
+  <div class="cart-section">
+    <h2>Your Selected Services</h2>
+    <ul id="cartList"></ul>
+    <p id="totalPrice">Total: ₹0</p>
+
+    <!-- Email Form (using FormSubmit) -->
+    <form action="https://formsubmit.co/rakeshupreti263139@gmail.com" method="POST" onsubmit="prepareFormData()" target="_blank">
+      <input type="hidden" name="services" id="serviceInput">
+      <input type="hidden" name="_subject" value="New Service Request">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="box">
+      <button type="submit" id="sendBtn">Send Service Request li</button>
+    </form>
+
+    <p id="confirmation">Thank you! Our team will contact you within 24 hours.</p>
+  </div>
+
+
+  <!-- ✅ Firebase Initialization -->
+
+
+<script src="/main_page/free_services/free_services.js"></script>
+
+
+</body>
+</html>
